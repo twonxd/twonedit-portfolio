@@ -1,0 +1,54 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Portfolio.WebUI.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head id="Head1" runat="server">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111210" />
+    <meta name="description" content="Video editör portfolyosu: reklam, müzik klibi, belgesel ve sosyal medya kurgusu." />
+    <title></title>
+    <link rel="icon" href="~/img/favicon.svg" type="image/svg+xml" runat="server" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/style.css" runat="server" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="site-header">
+            <div class="container nav-wrap">
+                <a class="logo" href="<%= ResolveUrl("~/Default.aspx") %>"><asp:Literal ID="litLogo" runat="server" /><span>.</span></a>
+                <button type="button" class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+                <nav class="nav">
+                    <a class="<%= ActiveClass("Default.aspx") %>" href="<%= ResolveUrl("~/Default.aspx") %>">Ana Sayfa</a>
+                    <a class="<%= ActiveClass("Hakkimda.aspx") %>" href="<%= ResolveUrl("~/Hakkimda.aspx") %>">Hakkımda</a>
+                    <a class="<%= ActiveClass("Projeler.aspx") %>" href="<%= ResolveUrl("~/Projeler.aspx") %>">Projeler</a>
+                    <a class="<%= ActiveClass("Yetenekler.aspx") %>" href="<%= ResolveUrl("~/Yetenekler.aspx") %>">Yetenekler</a>
+                    <a class="nav-cta <%= ActiveClass("Iletisim.aspx") %>" href="<%= ResolveUrl("~/Iletisim.aspx") %>">İletişim <span>↗</span></a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <a class="logo" href="<%= ResolveUrl("~/Default.aspx") %>"><asp:Literal ID="litFooterLogo" runat="server" /><span>.</span></a>
+                <p>© <%= DateTime.Now.Year %> <asp:Literal ID="litFooterName" runat="server" />. Tüm hakları saklıdır.</p>
+                <div class="socials">
+                    <asp:HyperLink ID="lnkInstagram" runat="server" Text="Instagram ↗" Target="_blank" />
+                    <asp:HyperLink ID="lnkLinkedIn" runat="server" Text="LinkedIn ↗" Target="_blank" />
+                    <a href="<%= ResolveUrl("~/Admin/Profil.aspx") %>">Yönetim ↗</a>
+                </div>
+            </div>
+        </footer>
+    </form>
+    <script src="<%= ResolveUrl("~/js/main.js") %>"></script>
+</body>
+</html>

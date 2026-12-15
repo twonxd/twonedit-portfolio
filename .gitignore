@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+*.user
+packages/
+
+# Yerel araç ayarları ve geçici dosyalar
+.claude/
+UpgradeLog*.htm
+Backup*/
+
+# Teslim arşivleri
+*.rar
+*.zip
+
+# Office geçici dosyaları
+~$*
